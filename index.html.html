@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1월 1일에 처음으로 들을 노래 추천 | 2027 첫 곡</title>
+    
+    <!-- Open Graph (카카오톡 / SNS 공유 미리보기용) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="2027년 1월 1일 첫 곡 추천" />
+    <meta property="og:description" content="새해 소망을 입력하고, 2027년을 응원해 줄 나만의 첫 곡 LP를 뽑아보세요!" />
+    <meta name="description" content="2027년 1월 1일, 당신의 새해 소망을 이뤄줄 첫 곡을 LP 턴테이블 카드로 추천해 드립니다." />
+
+    <style>
+        /* ==========================================
+           1. 기본 리셋 & 테마 변수 (외부 CSS 의존성 제로)
+        =========================================== */
+        :root {
+            --bg-top: #0b1026;
+            --bg-mid: #141736;
+            --bg-bot: #1c1b3a;
+            --card-bg: rgba(22, 27, 56, 0.78);
+            --card-border: rgba(246, 211, 101, 0.22);
+            --gold: #f6d365;
+            --gold-soft: #fde68a;
+            --gold-glow: rgba(246, 211, 101, 0.25);
+            --text-main: #f8fafc;
+            --text-sub: #cbd5e1;
+            --text-muted: #94a3b8;
+            --input-bg: rgba(9, 13, 30, 0.72);
+            --danger: #fb7185;
+            --radius-xl: 24px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+            background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        /* 배경 별빛 효과 */
+        .starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fffbeb;
+            animation: twinkle var(--dur, 4s) ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.85); }
+            50% { opacity: 0.85; transform: scale(1.15); }
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 480px;
+            height: 280px;
+            background: rgba(99, 102, 241, 0.18);
+        }
+
+        .orb-2 {
+            bottom: -100px;
+            right: -60px;
+            width: 340px;
+            height: 340px;
+            background: rgba(246, 211, 101, 0.12);
+        }
+
+        /* ==========================================
+           2. 상단 유틸리티 바 (카운트다운 & 사운드)
+        =========================================== */
+        .top-bar {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            padding: 18px 16px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .badge-countdown {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(11, 16, 38, 0.82);
+            border: 1px solid rgba(246, 211, 101, 0.32);
+            font-size: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        .countdown-label {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .countdown-time {
+            color: #ffffff;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .btn-sound {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(11, 16, 38, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-sound:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ==========================================
+           3. 메인 컨테이너 & 단일 뷰 전환 규칙
+        =========================================== */
+        .main-wrap {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            padding: 14px 16px 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 화면 전환 제어: 입력화면과 결과화면은 절대 동시에 보이지 않음 */
+        #input-view {
+            display: block;
+            animation: fadeInUp 0.45s ease;
+        }
+
+        #result-view {
+            display: none;
+            animation: fadeInUp 0.45s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           4. 입력 화면 (INPUT VIEW) 스타일
+        =========================================== */
+        .hero-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(246, 211, 101, 0.28);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+
+        .glass-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-xl);
+            padding: 24px 20px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .text-input, .text-area {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .text-input::placeholder, .text-area::placeholder {
+            color: #64748b;
+        }
+
+        .text-input:focus, .text-area:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(246, 211, 101, 0.16);
+        }
+
+        .text-area {
+            resize: none;
+            min-height: 88px;
+            line-height: 1.5;
+        }
+
+        /* 빠른 희망 키워드 칩 */
+        .chip-guide {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 10px 0 8px;
+        }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .chip-btn {
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .chip-btn:hover, .chip-btn.active {
+            background: rgba(246, 211, 101, 0.18);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .chip-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 인라인 에러 배너 (alert 미사용) */
+        .error-banner {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(251, 113, 133, 0.4);
+            color: #fecdd3;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .error-banner.show {
+            display: flex;
+        }
+
+        /* 개인정보 미저장 안내 박스 */
+        .privacy-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px 14px;
+            border-radius: var(--radius-lg);
+            background: rgba(30, 41, 82, 0.65);
+            border: 1px solid rgba(246, 211, 101, 0.24);
+            margin-bottom: 20px;
+            font-size: 12.5px;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
+        .privacy-icon {
+            font-size: 16px;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .privacy-box strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* 메인 CTA 버튼 */
+        .btn-primary {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, #fde68a 0%, #f6d365 50%, #f59e0b 100%);
+            color: #0b1026;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(245, 158, 11, 0.38);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           5. 결과 화면 (RESULT VIEW) & LP 턴테이블
+        =========================================== */
+        .result-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, #151b3b 0%, #0d1126 60%, #191636 100%);
+            border: 1px solid rgba(246, 211, 101, 0.3);
+            border-radius: var(--radius-xl);
+            padding: 24px 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .card-glow {
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.32;
+            pointer-events: none;
+            transition: background-color 0.5s ease;
+        }
+
+        .card-top-meta {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .ticket-tag {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+        }
+
+        .genre-pill {
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--gold-soft);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* 턴테이블 데크 */
+        .turntable-wrap {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            margin: 8px 0 20px;
+        }
+
+        .turntable-deck {
+            position: relative;
+            width: 244px;
+            height: 244px;
+            border-radius: 24px;
+            background: rgba(8, 11, 24, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.85), 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.25s ease;
+        }
+
+        .turntable-deck:hover {
+            border-color: rgba(246, 211, 101, 0.48);
+        }
+
+        /* 데크 나사 장식 */
+        .screw {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #475569;
+        }
+        .screw.tl { top: 11px; left: 11px; }
+        .screw.tr { top: 11px; right: 11px; }
+        .screw.bl { bottom: 11px; left: 11px; }
+        .screw.br { bottom: 11px; right: 11px; }
+
+        /* 회전하는 LP 바이닐 레코드판 */
+        .vinyl-disc {
+            position: relative;
+            width: 196px;
+            height: 196px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at center, transparent 32%, rgba(255, 255, 255, 0.05) 33%, transparent 34%),
+                repeating-radial-gradient(circle at center, #101218 0px, #101218 2px, #1c1f29 3px, #101218 4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spinVinyl 11s linear infinite;
+            animation-play-state: running;
+        }
+
+        .vinyl-disc.paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* LP 빛 반사 효과 */
+        .vinyl-sheen {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 35deg,
+                transparent 0deg,
+                rgba(255, 255, 255, 0.13) 35deg,
+                transparent 70deg,
+                transparent 180deg,
+                rgba(255, 255, 255, 0.1) 215deg,
+                transparent 250deg
+            );
+            pointer-events: none;
+        }
+
+        /* LP 중앙 라벨 */
+        .vinyl-label {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: #f6d365;
+            border: 2px solid rgba(15, 23, 42, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            transition: background-color 0.4s ease;
+        }
+
+        .label-top-text {
+            font-size: 7.5px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: rgba(15, 23, 42, 0.85);
+            line-height: 1.15;
+            max-width: 64px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .spindle-hole {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #090d1e;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            margin: 4px 0;
+        }
+
+        .label-bot-text {
+            font-size: 7px;
+            font-weight: 800;
+            color: rgba(15, 23, 42, 0.78);
+            max-width: 62px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 톤암 (LP 바늘) */
+        .tonearm-box {
+            position: absolute;
+            top: -4px;
+            right: 8px;
+            width: 76px;
+            height: 136px;
+            pointer-events: none;
+        }
+
+        .tonearm-pivot {
+            transform-origin: 54px 20px;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: rotate(0deg);
+        }
+
+        .tonearm-pivot.off {
+            transform: rotate(-28deg);
+        }
+
+        /* 데크 하단 상태 표시 */
+        .deck-status {
+            position: absolute;
+            bottom: 9px;
+            left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #34d399;
+        }
+
+        .status-dot.paused {
+            background: #fbbf24;
+        }
+
+        .deck-tap-hint {
+            position: absolute;
+            bottom: 9px;
+            right: 12px;
+            font-size: 9.5px;
+            color: var(--text-muted);
+        }
+
+        /* 곡 제목 & 아티스트 */
+        .song-header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .song-title {
+            font-size: 23px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            word-break: keep-all;
+        }
+
+        .song-artist {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        /* 응원 가사 박스 */
+        .lyrics-box {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: var(--radius-lg);
+            padding: 15px 16px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .lyrics-quote-mark {
+            font-size: 18px;
+            color: rgba(246, 211, 101, 0.55);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .lyrics-text {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #f1f5f9;
+            line-height: 1.6;
+            white-space: pre-line;
+            word-break: keep-all;
+        }
+
+        /* 개인화 추천 이유 박스 */
+        .reason-box {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, rgba(246, 211, 101, 0.12) 0%, rgba(99, 102, 241, 0.12) 100%);
+            border: 1px solid rgba(246, 211, 101, 0.28);
+            border-radius: var(--radius-lg);
+            padding: 15px 16px;
+        }
+
+        .reason-header {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reason-text {
+            font-size: 13.5px;
+            color: #e2e8f0;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        .card-footer-watermark {
+            position: relative;
+            z-index: 2;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           6. 결과 화면 하단 액션 버튼 그룹
+        =========================================== */
+        .action-stack {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-youtube {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: var(--radius-lg);
+            background: #ff0000;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.25);
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+
+        .btn-youtube:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .btn-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 13px 12px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(22, 27, 56, 0.85);
+            color: #f8fafc;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+
+        .btn-action:hover {
+            border-color: var(--gold);
+            background: rgba(30, 37, 74, 0.95);
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        .btn-story {
+            background: linear-gradient(135deg, #fde68a 0%, #f6d365 55%, #f59e0b 100%);
+            color: #0b1026;
+            border: none;
+            font-weight: 800;
+        }
+
+        .btn-story:hover {
+            filter: brightness(1.05);
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .btn-reset:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* 푸터 */
+        .site-footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 14px 16px 20px;
+            font-size: 11.5px;
+            color: #64748b;
+        }
+
+        /* 토스트 알림 */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: rgba(11, 16, 38, 0.95);
+            border: 1px solid rgba(246, 211, 101, 0.45);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.28s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 380px) {
+            .hero-title { font-size: 23px; }
+            .btn-action { font-size: 12px; padding: 12px 8px; }
+            .turntable-deck { width: 224px; height: 224px; }
+            .vinyl-disc { width: 180px; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 배경 장식 -->
+    <div class="ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb orb-2" aria-hidden="true"></div>
+    <div id="starfield" class="starfield" aria-hidden="true"></div>
+
+    <!-- 상단 바: 2027.01.01 실시간 카운트다운 & 효과음 토글 -->
+    <header class="top-bar">
+        <div class="badge-countdown">
+            <span class="pulse-dot"></span>
+            <span id="countdown-label" class="countdown-label">2027.01.01까지</span>
+            <span id="countdown-timer" class="countdown-time">계산 중...</span>
+        </div>
+
+        <button type="button" id="sound-toggle-btn" class="btn-sound" aria-label="효과음 켜기 또는 끄기">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-text">효과음 ON</span>
+        </button>
+    </header>
+
+    <!-- 메인 영역 -->
+    <main class="main-wrap">
+
+        <!-- ==========================================
+             VIEW 1: 입력 화면 (초기 표시)
+        =========================================== -->
+        <section id="input-view">
+            <div class="hero-header">
+                <div class="eyebrow-pill">✨ 2027 NEW YEAR PLAYLIST</div>
+                <h1 class="hero-title">1월 1일에 처음으로<br>들을 노래 추천</h1>
+                <p class="hero-subtitle">2027년, 당신의 새해 소망을 응원할 첫 곡 LP</p>
+            </div>
+
+            <div class="glass-panel">
+                <form id="song-form" novalidate>
+                    <!-- 이름/별명 입력 -->
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="user-name" class="form-label">이름 또는 별명</label>
+                            <span class="form-hint">예: 지민, 럭키비키</span>
+                        </div>
+                        <input
+                            type="text"
+                            id="user-name"
+                            class="text-input"
+                            maxlength="20"
+                            placeholder="이름이나 불리고 싶은 별명을 입력하세요"
+                            autocomplete="off"
+                            required
+                        />
+                    </div>
+
+                    <!-- 2027년 희망 입력 -->
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="user-wish" class="form-label">2027년에 이루고 싶은 희망</label>
+                            <span class="form-hint">자유롭게 적어주세요</span>
+                        </div>
+                        <textarea
+                            id="user-wish"
+                            class="text-area"
+                            maxlength="100"
+                            placeholder="예: 원하는 회사에 꼭 취업 성공하기! 또는 올해는 몸도 마음도 건강하게 행복하기"
+                            required
+                        ></textarea>
+
+                        <!-- 빠른 키워드 칩 -->
+                        <p class="chip-guide">✨ 키워드를 누르면 소망 문장이 자동으로 채워져요</p>
+                        <div class="chip-list" id="keyword-chips">
+                            <button type="button" class="chip-btn" data-wish="간절히 바라는 소원 모두 성취하기">#소원성취</button>
+                            <button type="button" class="chip-btn" data-wish="원하는 곳에 꼭 취업하고 시험 합격하기">#취업/합격</button>
+                            <button type="button" class="chip-btn" data-wish="하는 일마다 대박 나서 풍요롭고 부자 되기">#재물/대박</button>
+                            <button type="button" class="chip-btn" data-wish="두려움 없이 설레는 새로운 시작과 도전하기">#새로운시작</button>
+                            <button type="button" class="chip-btn" data-wish="아프지 않고 몸과 마음 모두 건강하고 행복하기">#건강/행복</button>
+                            <button type="button" class="chip-btn" data-wish="소중한 인연을 만나 따뜻하고 예쁜 사랑하기">#사랑/인연</button>
+                        </div>
+                    </div>
+
+                    <!-- 유효성 안내 메시지 -->
+                    <div id="form-error" class="error-banner" role="alert">
+                        <span>⚠️</span>
+                        <span id="form-error-text">이름과 2027년에 이루고 싶은 희망을 모두 입력해 주세요.</span>
+                    </div>
+
+                    <!-- 개인정보 미저장 명시 박스 -->
+                    <div class="privacy-box">
+                        <span class="privacy-icon">🛡️</span>
+                        <div>
+                            <strong>개인정보는 절대 저장되지 않습니다</strong>
+                            입력하신 이름과 소망은 서버나 브라우저에 절대 저장되지 않으며, 추천 결과 생성 후 즉시 사라집니다.
+                        </div>
+                    </div>
+
+                    <!-- 제출 CTA 버튼 -->
+                    <button type="submit" class="btn-primary">
+                        <span>💿</span>
+                        <span>2027년 첫 곡 뽑기</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: 결과 화면 (초기 숨김: display: none)
+        =========================================== -->
+        <section id="result-view">
+            <!-- LP 플레이어 결과 카드 -->
+            <article class="result-card">
+                <div id="card-glow" class="card-glow" style="background-color: #c084fc;"></div>
+
+                <div class="card-top-meta">
+                    <span class="ticket-tag">💿 2027 FIRST TRACK</span>
+                    <span id="res-genre" class="genre-pill">K-POP</span>
+                </div>
+
+                <!-- 인터랙티브 LP 턴테이블 -->
+                <div class="turntable-wrap">
+                    <div
+                        id="turntable-deck"
+                        class="turntable-deck"
+                        role="button"
+                        tabindex="0"
+                        aria-label="LP 회전 일시정지 또는 재생 토글"
+                        title="LP판을 클릭하면 회전과 바늘을 제어할 수 있어요"
+                    >
+                        <span class="screw tl"></span>
+                        <span class="screw tr"></span>
+                        <span class="screw bl"></span>
+                        <span class="screw br"></span>
+
+                        <!-- 회전 LP 디스크 -->
+                        <div id="vinyl-disc" class="vinyl-disc">
+                            <div class="vinyl-sheen"></div>
+                            <div id="vinyl-label" class="vinyl-label" style="background-color: #c084fc;">
+                                <span id="label-title" class="label-top-text">이루리</span>
+                                <div class="spindle-hole"></div>
+                                <span id="label-artist" class="label-bot-text">우주소녀</span>
+                            </div>
+                        </div>
+
+                        <!-- 톤암 (LP 바늘 SVG) -->
+                        <div class="tonearm-box">
+                            <svg viewBox="0 0 76 136" width="76" height="136">
+                                <circle cx="54" cy="20" r="13" fill="#1e243b" stroke="#94a3b8" stroke-width="2" />
+                                <circle cx="54" cy="20" r="5" fill="#f6d365" />
+                                <g id="tonearm-pivot" class="tonearm-pivot">
+                                    <path d="M54 20 L46 84 L26 112" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <rect x="18" y="106" width="11" height="16" rx="2" transform="rotate(35 23 114)" fill="#f6d365" stroke="#0f172a" stroke-width="1.5" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- 상태 배지 -->
+                        <div class="deck-status">
+                            <span id="deck-status-dot" class="status-dot"></span>
+                            <span id="deck-status-text">PLAYING</span>
+                        </div>
+                        <span id="deck-tap-hint" class="deck-tap-hint">탭하여 일시정지</span>
+                    </div>
+                </div>
+
+                <!-- 곡 제목 및 아티스트 -->
+                <div class="song-header">
+                    <h2 id="res-title" class="song-title">이루리</h2>
+                    <p id="res-artist" class="song-artist">우주소녀</p>
+                </div>
+
+                <!-- 응원 가사 하이라이트 -->
+                <div class="lyrics-box">
+                    <div class="lyrics-quote-mark">“</div>
+                    <p id="res-lyrics" class="lyrics-text">이루리 이루리 La 모두 다 이뤄질 거야
+네가 바라는 모든 게 다 현실이 될 거야</p>
+                </div>
+
+                <!-- 개인화 추천 이유 -->
+                <div class="reason-box">
+                    <div class="reason-header">
+                        <span>💌</span>
+                        <span id="res-recipient">OO님을 위한 2027 첫 곡 메시지</span>
+                    </div>
+                    <p id="res-reason" class="reason-text">
+                        소원 성취를 바라는 OO님의 간절함에 맞춰, 새로운 시작과 행운의 에너지를 불어넣어 줄 첫 곡을 골랐어요.
+                    </p>
+                </div>
+
+                <div class="card-footer-watermark">
+                    <span>1월 1일에 처음으로 들을 노래 추천</span>
+                    <span>#2027첫곡 #새해플레이리스트</span>
+                </div>
+            </article>
+
+            <!-- 하단 액션 버튼 영역 -->
+            <div class="action-stack">
+                <!-- 1. YouTube에서 듣기 -->
+                <a id="btn-youtube" href="#" target="_blank" rel="noopener noreferrer" class="btn-youtube">
+                    <span>▶</span>
+                    <span>YouTube에서 듣기</span>
+                </a>
+
+                <!-- 2. 기본 카드 저장 & 인스타 스토리 (9:16) 저장 -->
+                <div class="btn-grid-2">
+                    <button type="button" id="btn-save-card" class="btn-action">
+                        <span>🖼️</span>
+                        <span>기본 카드 저장</span>
+                    </button>
+                    <button type="button" id="btn-save-story" class="btn-action btn-story">
+                        <span>📱</span>
+                        <span>인스타 스토리 (9:16) 저장</span>
+                    </button>
+                </div>
+
+                <!-- 3. 다시 뽑기 & 링크 복사 -->
+                <div class="btn-grid-2">
+                    <button type="button" id="btn-reroll" class="btn-action">
+                        <span>🔄</span>
+                        <span>다시 뽑기</span>
+                    </button>
+                    <button type="button" id="btn-copy-link" class="btn-action">
+                        <span>🔗</span>
+                        <span>링크 복사</span>
+                    </button>
+                </div>
+
+                <!-- 4. 처음으로 돌아가기 -->
+                <button type="button" id="btn-reset" class="btn-reset">
+                    ← 처음으로 돌아가기 (입력 정보 즉시 삭제)
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        입력하신 이름과 소망은 어디에도 저장되지 않습니다.
+    </footer>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ==========================================
+         순수 VANILLA JAVASCRIPT (외부 의존성 0%)
+    =========================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            /* ==========================================
+               1. 100% K-POP & 국내 아티스트 희망곡 데이터베이스 (43곡)
+               - 19금 곡 및 해외 팝송 완전 배제
+            =========================================== */
+            const SONG_DATABASE = [
+                {
+                    title: "이루리",
+                    artist: "우주소녀",
+                    genre: "K-POP",
+                    keywords: ["wish", "job", "money", "start"],
+                    lyrics: "이루리 이루리 La 모두 다 이뤄질 거야\n네가 바라는 모든 게 다 현실이 될 거야",
+                    color: "#c084fc",
+                    mood: "새해 첫 곡의 정석처럼 바라는 모든 소망을 현실로 이끌어줄"
+                },
+                {
+                    title: "Dreams Come True",
+                    artist: "S.E.S.",
+                    genre: "K-POP",
+                    keywords: ["wish", "love", "health"],
+                    lyrics: "내가 원하는 대로 자신 있는 모습 그대로\n간절히 바랐던 모든 꿈이 이루어져",
+                    color: "#e879f9",
+                    mood: "맑고 영롱한 에너지로 새해의 기적 같은 소원 성취를 선물할"
+                },
+                {
+                    title: "Dreams Come True",
+                    artist: "NCT 127",
+                    genre: "K-POP",
+                    keywords: ["wish", "start", "health"],
+                    lyrics: "Dreams come true 네 곁에 내가 있을게\n간절히 바랐던 모든 꿈들이 현실이 되는 순간",
+                    color: "#4ade80",
+                    mood: "따뜻한 화음과 포근한 멜로디로 오랫동안 그려온 꿈을 응원하는"
+                },
+                {
+                    title: "Dreams Come True",
+                    artist: "aespa (에스파)",
+                    genre: "K-POP",
+                    keywords: ["wish", "job", "money"],
+                    lyrics: "내가 원하는 대로 자신 있는 모습 그대로\n이제껏 숨겨왔던 비밀을 네게 모두 말해 주고 싶어",
+                    color: "#a855f7",
+                    mood: "신비롭고 당찬 에너지로 새해에 빌었던 소원을 현실로 소환해 줄"
+                },
+                {
+                    title: "Hello Future",
+                    artist: "NCT DREAM",
+                    genre: "K-POP",
+                    keywords: ["wish", "start", "job"],
+                    lyrics: "기다렸어 어서 와 어디든 we're coming together\n아무 걱정 하지 마 잘 될 거야 Hello Future",
+                    color: "#34d399",
+                    mood: "다가올 미래를 향한 설렘과 '다 잘 될 것'이라는 밝은 확신을 주는"
+                },
+                {
+                    title: "WISH",
+                    artist: "NCT WISH",
+                    genre: "K-POP",
+                    keywords: ["wish", "start", "love"],
+                    lyrics: "I'm making a wish 네 모든 소원이 이루어지길\n설레는 마음으로 새로운 내일을 열어봐",
+                    color: "#86efac",
+                    mood: "맑고 청량한 에너지로 2027년 새해 첫날 빌었던 소원들을 이루어줄"
+                },
+                {
+                    title: "긴 소원",
+                    artist: "NMIXX (엔믹스)",
+                    genre: "K-POP",
+                    keywords: ["wish", "love", "health"],
+                    lyrics: "오랫동안 마음속에 간직해 온 나의 긴 소원\n별빛을 타고 너에게 닿아 반드시 이루어지기를",
+                    color: "#93c5fd",
+                    mood: "마음속 깊이 품어왔던 간절한 소원이 새해의 빛을 만나 피어나길 기원하는"
+                },
+                {
+                    title: "행운을 빌어 줘",
+                    artist: "원필 (DAY6)",
+                    genre: "K-POP/밴드",
+                    keywords: ["wish", "job", "start"],
+                    lyrics: "아무것도 정해진 게 없는 길이라도 괜찮아\n부디 나의 새로운 시작에 행운을 빌어 줘",
+                    color: "#60a5fa",
+                    mood: "낯선 출발선 앞에 선 당신의 발걸음마다 가장 따뜻한 행운이 깃들길 빌어주는"
+                },
+                {
+                    title: "Lucky Girl Syndrome",
+                    artist: "ILLIT (아일릿)",
+                    genre: "K-POP",
+                    keywords: ["wish", "job", "money", "health"],
+                    lyrics: "Yeah I'm a lucky girl! 모든 행운이 내 편이야\n바라는 대로 다 이루어지는 기분 좋은 하루",
+                    color: "#f9a8d4",
+                    mood: "하는 일마다 기분 좋은 행운이 자석처럼 따라붙는 한 해를 만들어줄"
+                },
+                {
+                    title: "화이팅 해야지 (Feat. 이영지)",
+                    artist: "부석순 (SEVENTEEN)",
+                    genre: "K-POP",
+                    keywords: ["job", "money", "health", "start"],
+                    lyrics: "파이팅 해야지 파이팅 해야지\n아침에 일어나 눈을 뜨면 오늘도 파이팅 해야지!",
+                    color: "#fb923c",
+                    mood: "지치는 순간에도 유쾌하게 다시 일어날 수 있도록 폭발적인 에너지를 전하는"
+                },
+                {
+                    title: "거침없이",
+                    artist: "부석순 (SEVENTEEN)",
+                    genre: "K-POP",
+                    keywords: ["job", "start", "money"],
+                    lyrics: "거침없이 나는 달려가!\n망설일 시간은 없어 원하는 곳까지 한 번에 직진",
+                    color: "#f97316",
+                    mood: "어떤 장애물도 거침없이 돌파하며 목표를 향해 시원하게 질주하게 만들어줄"
+                },
+                {
+                    title: "아주 NICE",
+                    artist: "세븐틴 (SEVENTEEN)",
+                    genre: "K-POP",
+                    keywords: ["health", "love", "start", "wish"],
+                    lyrics: "기분 좋아 아주 NICE!\n오늘 하루가 너무 좋아서 날아갈 것만 같아",
+                    color: "#38bdf8",
+                    mood: "첫 소절이 터지는 순간부터 1년 내내 '아주 NICE'한 일들만 연달아 일어나게 해줄"
+                },
+                {
+                    title: "한 페이지가 될 수 있게",
+                    artist: "DAY6 (데이식스)",
+                    genre: "K-POP/밴드",
+                    keywords: ["start", "job", "health", "wish"],
+                    lyrics: "아름다운 청춘의 한 장 함께 써내려 가자\n너와의 추억들로 가득 채울래",
+                    color: "#38bdf8",
+                    mood: "2027년이라는 새하얀 페이지에 가장 찬란한 순간을 기록하게 해줄 벅찬"
+                },
+                {
+                    title: "Welcome to the Show",
+                    artist: "DAY6 (데이식스)",
+                    genre: "K-POP/밴드",
+                    keywords: ["start", "job", "love"],
+                    lyrics: "이젠 혼자서 무대 위에 서지 마\n내가 너의 곁에서 끝까지 함께할 테니까",
+                    color: "#60a5fa",
+                    mood: "새로운 무대 위에 당당히 첫발을 내딛는 당신을 힘차게 환호해 주는"
+                },
+                {
+                    title: "HAPPY",
+                    artist: "DAY6 (데이식스)",
+                    genre: "K-POP/밴드",
+                    keywords: ["health", "wish", "start"],
+                    lyrics: "May I be happy 매일 웃고 싶어요\n걱정 없이 맑게 개는 내일을 꿈꿔요",
+                    color: "#fde047",
+                    mood: "바라는 대로 진짜 행복해질 수 있도록 맑고 솔직한 응원을 건네는"
+                },
+                {
+                    title: "다시 만난 세계 (Into The New World)",
+                    artist: "소녀시대",
+                    genre: "K-POP",
+                    keywords: ["start", "job", "wish"],
+                    lyrics: "사랑해 널 이 느낌 이대로 그려왔던 헤매임의 끝\n이 세상 속에서 반복되는 슬픔 이젠 안녕",
+                    color: "#f472b6",
+                    mood: "새로운 세계의 문을 열고 나아가는 당신에게 벅찬 희망과 맹세를 전하는"
+                },
+                {
+                    title: "Impossible",
+                    artist: "RIIZE (라이즈)",
+                    genre: "K-POP",
+                    keywords: ["job", "start", "wish"],
+                    lyrics: "불가능이란 건 없어 우리가 함께라면\n세상의 한계를 넘어 끝없이 나아가",
+                    color: "#fb923c",
+                    mood: "불가능해 보였던 목표마저 거뜬히 가능으로 바꿔버릴 패기와 추진력을 선물하는"
+                },
+                {
+                    title: "Girls Never Die",
+                    artist: "tripleS (트리플에스)",
+                    genre: "K-POP",
+                    keywords: ["job", "start", "health"],
+                    lyrics: "쓰러져도 다시 일어나 끝까지 가보는 거야\n절대 포기하지 않아 우리는 빛나니까",
+                    color: "#a78bfa",
+                    mood: "어떤 벽 앞에서도 결코 꺾이지 않고 다시 일어나 끝내 빛을 발하게 해줄"
+                },
+                {
+                    title: "I DO ME",
+                    artist: "KiiiKiii (키키)",
+                    genre: "K-POP",
+                    keywords: ["start", "health", "wish"],
+                    lyrics: "누가 뭐래도 나는 나답게 빛날 거야\n나만의 방식으로 세상을 즐기는 I DO ME",
+                    color: "#fde047",
+                    mood: "남들의 시선에 흔들리지 않고 가장 나다운 색깔로 당당하고 자유롭게 빛나게 해줄"
+                },
+                {
+                    title: "하늘을 달리다",
+                    artist: "이적",
+                    genre: "K-POP/밴드",
+                    keywords: ["start", "job", "health"],
+                    lyrics: "두근거렸지 누군가 나의 뒤를 쫓고 있었고\n내 맘속의 깊은 곳으로 날아가 하늘을 달리다",
+                    color: "#38bdf8",
+                    mood: "가슴이 뻥 뚫리는 시원한 고음처럼 막힘없이 하늘을 향해 날아오르게 해줄"
+                },
+                {
+                    title: "시작",
+                    artist: "가호 (Gaho)",
+                    genre: "K-POP/OST",
+                    keywords: ["start", "job", "wish"],
+                    lyrics: "새로운 시작은 늘 설레게 하지 모든 걸 이겨낼 것처럼\n시간을 뒤쫓는 시계바늘처럼 앞질러 가고 싶어",
+                    color: "#fb923c",
+                    mood: "심장을 뛰게 하는 청량한 질주감으로 2027년의 힘찬 출발선을 박차고 나가게 해줄"
+                },
+                {
+                    title: "I AM",
+                    artist: "IVE (아이브)",
+                    genre: "K-POP",
+                    keywords: ["job", "start", "money", "wish"],
+                    lyrics: "어제랑 또 다른 짜릿한 나\n두려움에 발을 디딘 내가 보낸 신호는 I AM",
+                    color: "#818cf8",
+                    mood: "내가 가는 길이 곧 정답이라는 주체적인 확신과 하늘 높이 비상할 자신감을 심어주는"
+                },
+                {
+                    title: "ATTITUDE",
+                    artist: "IVE (아이브)",
+                    genre: "K-POP",
+                    keywords: ["wish", "job", "health", "money"],
+                    lyrics: "상황은 바꿀 수 없어도 나의 태도는 내가 정해\n결국 모든 행운은 당당한 내 편이 될 테니까",
+                    color: "#f472b6",
+                    mood: "어떤 상황에서도 여유롭고 당당한 태도로 결국 모든 행운을 내 것으로 만들어버릴"
+                },
+                {
+                    title: "ANTIFRAGILE",
+                    artist: "LE SSERAFIM (르세라핌)",
+                    genre: "K-POP",
+                    keywords: ["job", "start", "money"],
+                    lyrics: "더 높이 가줄게 내가 바랐던 세계 젤 위에\n떨어져도 돼 I'm antifragile",
+                    color: "#f87171",
+                    mood: "어떤 시련이 와도 더욱 단단해지며 원하는 정상의 자리까지 거침없이 나아가게 해줄"
+                },
+                {
+                    title: "내가 제일 잘 나가",
+                    artist: "2NE1",
+                    genre: "K-POP",
+                    keywords: ["job", "money", "start"],
+                    lyrics: "내가 제일 잘 나가!\n누가 봐도 내가 좀 멋지잖아 어딜 가도 당당하게",
+                    color: "#f43f5e",
+                    mood: "망설임을 단번에 날려버리고 '내가 제일 잘 나간다'는 압도적인 기세로 한 해를 제패하게 해줄"
+                },
+                {
+                    title: "Superstar",
+                    artist: "쥬얼리 (Jewelry)",
+                    genre: "K-POP",
+                    keywords: ["job", "wish", "start"],
+                    lyrics: "넌 할 수 있어 이 세상의 주인공은 바로 너야\n눈부시게 빛나는 너는 나의 Superstar",
+                    color: "#facc15",
+                    mood: "어디서든 당당하게 스포트라이트를 받는 2027년의 진정한 슈퍼스타로 만들어줄"
+                },
+                {
+                    title: "STEP",
+                    artist: "카라 (KARA)",
+                    genre: "K-POP",
+                    keywords: ["start", "health", "wish"],
+                    lyrics: "Step it up! 새로운 내일을 향해 한 걸음 더\n기분 좋게 내딛는 발걸음마다 빛이 날 거야",
+                    color: "#c084fc",
+                    mood: "경쾌한 리듬에 맞춰 새로운 시작을 향한 첫 발걸음을 가장 가볍고 신나게 내딛게 해줄"
+                },
+                {
+                    title: "Live My Life",
+                    artist: "aespa (에스파)",
+                    genre: "K-POP/밴드",
+                    keywords: ["start", "health", "wish"],
+                    lyrics: "정해진 틀은 부숴버려 내 인생은 내가 사는 거야\n후회 없이 지금 이 순간을 소리쳐 Live My Life",
+                    color: "#38bdf8",
+                    mood: "시원한 밴드 사운드와 함께 세상의 기준을 벗어나 나만의 멋진 인생을 개척하게 해줄"
+                },
+                {
+                    title: "Rich Man",
+                    artist: "aespa (에스파)",
+                    genre: "K-POP",
+                    keywords: ["money", "job", "wish"],
+                    lyrics: "누구에게도 기대지 않아 내가 바로 내 인생의 Rich Man\n원하는 건 내 손으로 직접 만들어가",
+                    color: "#f59e0b",
+                    mood: "물질적 풍요는 물론 스스로의 힘으로 모든 것을 이뤄내는 당당한 부자의 마인드를 심어주는"
+                },
+                {
+                    title: "MONEY",
+                    artist: "리사 (LISA)",
+                    genre: "K-POP",
+                    keywords: ["money", "job"],
+                    lyrics: "Dollar bills keep on falling for me\n원하는 모든 것을 손에 쥐는 눈부신 풍요",
+                    color: "#fbbf24",
+                    mood: "재물운과 풍요로운 에너지가 쉴 새 없이 쏟아져 들어오길 바라는 마음을 시원하게 채워줄"
+                },
+                {
+                    title: "대박이야!",
+                    artist: "대성",
+                    genre: "K-POP/트로트",
+                    keywords: ["money", "wish", "job"],
+                    lyrics: "대박이야 대박이야 올해는 무조건 대박이야!\n하는 일마다 술술 풀리는 기적 같은 한 해",
+                    color: "#facc15",
+                    mood: "신명 나는 에너지로 2027년 한 해 동안 뜻밖의 횡재와 초대박 행운을 끌어당겨 줄"
+                },
+                {
+                    title: "듣기만 해도 부자 되는 음악",
+                    artist: "조빈",
+                    genre: "K-POP",
+                    keywords: ["money", "wish"],
+                    lyrics: "들으면 들을수록 복이 굴러들어오고 부자 되는 기운\n2027년 통장 잔고가 마르지 않고 차오른다!",
+                    color: "#fbbf24",
+                    mood: "유쾌하면서도 진심 어린 재물운의 기운을 듬뿍 담아 새해부터 부자 기운을 열어줄"
+                },
+                {
+                    title: "듣기만 해도 성공하는 음악",
+                    artist: "조빈",
+                    genre: "K-POP",
+                    keywords: ["job", "money", "wish"],
+                    lyrics: "무조건 잘 된다 합격한다 성공한다!\n당신의 모든 노력이 찬란한 결실을 맺는 순간",
+                    color: "#38bdf8",
+                    mood: "합격과 승진, 목표 달성의 기운을 강력하게 불어넣어 반드시 성공으로 이끌어줄"
+                },
+                {
+                    title: "로또 (Lotto)",
+                    artist: "EXO",
+                    genre: "K-POP",
+                    keywords: ["money", "wish", "love"],
+                    lyrics: "Oh yeah 이건 마치 Lotto\n믿기지 않을 만큼 눈부신 행운이 찾아온 순간",
+                    color: "#fde047",
+                    mood: "마치 로또에 당첨된 것처럼 짜릿하고 벅찬 행운이 한 해 내내 이어지길 응원하는"
+                },
+                {
+                    title: "Feel Special",
+                    artist: "TWICE (트와이스)",
+                    genre: "K-POP",
+                    keywords: ["love", "health", "wish"],
+                    lyrics: "아무것도 아닌 존재 같다가도\n네가 날 부르는 목소리에 난 다시 특별한 사람이 돼",
+                    color: "#f472b6",
+                    mood: "당신이 얼마나 소중하고 특별한 존재인지 일깨워주며 한 해를 따뜻하게 감싸안아 주는"
+                },
+                {
+                    title: "행복 (Happiness)",
+                    artist: "Red Velvet (레드벨벳)",
+                    genre: "K-POP",
+                    keywords: ["health", "wish", "start"],
+                    lyrics: "원하는 대로 다 해봐 세상엔 즐거운 일만 가득해\n매일매일 더 행복해질 거야 라라라!",
+                    color: "#34d399",
+                    mood: "걱정과 스트레스는 날려버리고 1년 내내 긍정적인 행복 바이러스로 가득 채워줄"
+                },
+                {
+                    title: "내 손을 잡아",
+                    artist: "아이유 (IU)",
+                    genre: "K-POP",
+                    keywords: ["love", "start", "health"],
+                    lyrics: "느낌이 오잖아 떨리고 있잖아\n언제까지 눈치만 볼 거니 네 맘을 말해봐 내 손을 잡아",
+                    color: "#f472b6",
+                    mood: "망설임을 거두고 소중한 인연의 손을 꼭 잡을 수 있도록 두근거리는 용기를 불어넣어 주는"
+                },
+                {
+                    title: "Love Lee",
+                    artist: "AKMU (악뮤)",
+                    genre: "K-POP",
+                    keywords: ["love", "health", "wish"],
+                    lyrics: "어느 날 갑자기 내게로 온 사랑스러운 너\n매일매일 기분 좋은 설렘으로 가득한 하루",
+                    color: "#f9a8d4",
+                    mood: "통통 튀는 사랑스러움으로 2027년 내내 기분 좋은 설렘과 웃음이 끊이지 않게 해줄"
+                },
+                {
+                    title: "모든 날, 모든 순간",
+                    artist: "폴킴",
+                    genre: "K-POP/발라드",
+                    keywords: ["love", "health"],
+                    lyrics: "네가 없이 웃을 수 있을까 생각만 해도 눈물이나\n힘든 시간 날 지켜준 사람 이제는 내가 그댈 지킬 테니",
+                    color: "#93c5fd",
+                    mood: "2027년의 모든 날, 모든 순간이 따뜻한 온기와 소중한 사람들로 채워지길 바라는"
+                },
+                {
+                    title: "선물",
+                    artist: "멜로망스",
+                    genre: "K-POP/인디",
+                    keywords: ["love", "health", "wish"],
+                    lyrics: "빛이 들어오면 자연스레 뜨던 눈\n그렇게 너의 눈빛을 보곤 사랑에 눈을 떴어",
+                    color: "#fcd34d",
+                    mood: "평범했던 일상마저 마치 커다란 선물처럼 특별하고 눈부시게 만들어줄"
+                },
+                {
+                    title: "수고했어, 오늘도",
+                    artist: "옥상달빛",
+                    genre: "K-POP/인디",
+                    keywords: ["health"],
+                    lyrics: "수고했어 오늘도 아무도 너의 슬픔에 관심 없대도\n난 늘 응원해 수고했어 오늘도",
+                    color: "#fdba74",
+                    mood: "지친 하루 끝에서 당신의 편이 되어 가장 따뜻한 토닥임과 평안을 건네는"
+                },
+                {
+                    title: "비타민",
+                    artist: "박학기",
+                    genre: "K-POP/포크",
+                    keywords: ["health", "love"],
+                    lyrics: "나에게 넌 언제나 힘이 되는 비타민처럼\n지칠 때마다 웃게 해주는 소중한 존재야",
+                    color: "#fde047",
+                    mood: "몸과 마음의 피로를 싹 씻어주고 매일 아침 상쾌한 활력을 채워줄 비타민 같은"
+                },
+                {
+                    title: "여행을 떠나요",
+                    artist: "조용필",
+                    genre: "K-POP",
+                    keywords: ["health", "start"],
+                    lyrics: "푸른 언덕에 배낭을 메고 황금빛 태양 축제를 여는\n광야를 향해서 계곡을 향해서 먼 동이 트는 이른 아침에",
+                    color: "#34d399",
+                    mood: "온몸의 세포가 깨어나는 국민 명곡의 에너지를 담아 설레는 여행과 자유를 선물해 줄"
+                }
+            ];
+
+            /* ==========================================
+               2. 휘발성 메모리 상태 (localStorage / sessionStorage 절대 미사용)
+            =========================================== */
+            let currentSong = null;
+            let currentName = "";
+            let currentWish = "";
+            let isPlaying = true;
+            let soundEnabled = true;
+            let audioCtx = null;
+
+            /* DOM 요소 참조 */
+            const inputView = document.getElementById("input-view");
+            const resultView = document.getElementById("result-view");
+            const songForm = document.getElementById("song-form");
+            const userNameInput = document.getElementById("user-name");
+            const userWishInput = document.getElementById("user-wish");
+            const formError = document.getElementById("form-error");
+            const formErrorText = document.getElementById("form-error-text");
+
+            const turntableDeck = document.getElementById("turntable-deck");
+            const vinylDisc = document.getElementById("vinyl-disc");
+            const vinylLabel = document.getElementById("vinyl-label");
+            const labelTitle = document.getElementById("label-title");
+            const labelArtist = document.getElementById("label-artist");
+            const tonearmPivot = document.getElementById("tonearm-pivot");
+            const deckStatusDot = document.getElementById("deck-status-dot");
+            const deckStatusText = document.getElementById("deck-status-text");
+            const deckTapHint = document.getElementById("deck-tap-hint");
+
+            const cardGlow = document.getElementById("card-glow");
+            const resGenre = document.getElementById("res-genre");
+            const resTitle = document.getElementById("res-title");
+            const resArtist = document.getElementById("res-artist");
+            const resLyrics = document.getElementById("res-lyrics");
+            const resRecipient = document.getElementById("res-recipient");
+            const resReason = document.getElementById("res-reason");
+            const btnYoutube = document.getElementById("btn-youtube");
+
+            /* ==========================================
+               3. 배경 별빛 생성 & 2027.01.01 실시간 카운트다운
+            =========================================== */
+            function initStarfield() {
+                const container = document.getElementById("starfield");
+                if (!container) return;
+                const count = 36;
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement("div");
+                    star.className = "star";
+                    const size = (Math.random() * 2.2 + 1).toFixed(1);
+                    star.style.width = size + "px";
+                    star.style.height = size + "px";
+                    star.style.left = (Math.random() * 100).toFixed(1) + "%";
+                    star.style.top = (Math.random() * 100).toFixed(1) + "%";
+                    star.style.setProperty("--dur", (Math.random() * 3 + 2.5).toFixed(1) + "s");
+                    star.style.animationDelay = (Math.random() * 3).toFixed(1) + "s";
+                    container.appendChild(star);
+                }
+            }
+
+            function updateCountdown() {
+                const labelEl = document.getElementById("countdown-label");
+                const timerEl = document.getElementById("countdown-timer");
+                if (!labelEl || !timerEl) return;
+
+                const now = new Date();
+                const target2027 = new Date(2027, 0, 1, 0, 0, 0); // 2027년 1월 1일 00:00:00
+                const diff = target2027.getTime() - now.getTime();
+
+                if (diff <= 0) {
+                    labelEl.textContent = "HAPPY 2027!";
+                    timerEl.textContent = "새해 첫 곡 재생 중 ✨";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+                const mins = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
+                const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+
+                labelEl.textContent = "2027.01.01까지";
+                timerEl.textContent = "D-" + days + " " + hours + ":" + mins + ":" + secs;
+            }
+
+            /* ==========================================
+               4. Web Audio API 안전 효과음 엔진 (try-catch 보호)
+            =========================================== */
+            function playSound(type) {
+                if (!soundEnabled) return;
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === "suspended") {
+                        audioCtx.resume();
+                    }
+
+                    const now = audioCtx.currentTime;
+
+                    if (type === "click") {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(620, now);
+                        osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.065);
+                    } else if (type === "needle") {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(240, now);
+                        osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
+                        gain.gain.setValueAtTime(0.12, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.095);
+                    } else if (type === "chime") {
+                        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+                        notes.forEach(function (freq, idx) {
+                            const osc = audioCtx.createOscillator();
+                            const gain = audioCtx.createGain();
+                            const start = now + idx * 0.075;
+                            osc.type = "sine";
+                            osc.frequency.setValueAtTime(freq, start);
+                            gain.gain.setValueAtTime(0.09, start);
+                            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.start(start);
+                            osc.stop(start + 0.44);
+                        });
+                    }
+                } catch (err) {
+                    // 오디오 차단 환경에서도 UI 동작에 전혀 지장 없도록 무시
+                }
+            }
+
+            /* ==========================================
+               5. 한국어 조사(을/를) 처리 & 소망 키워드 분석 추천 엔진
+            =========================================== */
+            function attachEulReul(text) {
+                const trimmed = text.trim();
+                if (!trimmed) return "";
+                const lastChar = trimmed.charCodeAt(trimmed.length - 1);
+                // 한글 음절 범위 (가: 0xAC00 ~ 힣: 0xD7A3)
+                if (lastChar >= 0xac00 && lastChar <= 0xd7a3) {
+                    const hasBatchim = (lastChar - 0xac00) % 28 !== 0;
+                    return trimmed + (hasBatchim ? "을" : "를");
+                }
+                return trimmed + "을(를)";
+            }
+
+            function detectWishCategories(wishText) {
+                const text = wishText.toLowerCase();
+                const matched = [];
+
+                if (/취업|합격|시험|면접|이직|승진|성공|공부|대학|자격증/.test(text)) matched.push("job");
+                if (/돈|부자|재물|대박|로또|연봉|수입|경제|투자|복/.test(text)) matched.push("money");
+                if (/시작|도전|새로운|변화|성장|출발|목표|꿈|용기/.test(text)) matched.push("start");
+                if (/건강|행복|힐링|휴식|여행|평안|웃음|마음|자유/.test(text)) matched.push("health");
+                if (/사랑|연애|인연|결혼|짝사랑|친구|가족|관계/.test(text)) matched.push("love");
+                if (/소원|성취|행운|운|기적|희망|바라/.test(text)) matched.push("wish");
+
+                return matched.length > 0 ? matched : ["wish", "start", "health"];
+            }
+
+            function pickSongForWish(wishText, excludeSong) {
+                const categories = detectWishCategories(wishText);
+                let candidates = SONG_DATABASE.filter(function (song) {
+                    return song.keywords.some(function (kw) {
+                        return categories.indexOf(kw) !== -1;
+                    });
+                });
+
+                if (candidates.length === 0) {
+                    candidates = SONG_DATABASE.slice();
+                }
+
+                // 직전 곡 중복 방지
+                if (excludeSong && candidates.length > 1) {
+                    candidates = candidates.filter(function (song) {
+                        return !(song.title === excludeSong.title && song.artist === excludeSong.artist);
+                    });
+                }
+
+                const randomIndex = Math.floor(Math.random() * candidates.length);
+                return candidates[randomIndex];
+            }
+
+            /* ==========================================
+               6. 결과 화면 렌더링 & LP 회전 제어
+            =========================================== */
+            function setLpPlayingState(playing) {
+                isPlaying = playing;
+                if (playing) {
+                    vinylDisc.classList.remove("paused");
+                    tonearmPivot.classList.remove("off");
+                    deckStatusDot.classList.remove("paused");
+                    deckStatusText.textContent = "PLAYING";
+                    deckTapHint.textContent = "탭하여 일시정지";
+                } else {
+                    vinylDisc.classList.add("paused");
+                    tonearmPivot.classList.add("off");
+                    deckStatusDot.classList.add("paused");
+                    deckStatusText.textContent = "PAUSED";
+                    deckTapHint.textContent = "탭하여 다시 재생";
+                }
+            }
+
+            function renderResult(name, wish, song) {
+                currentName = name;
+                currentWish = wish;
+                currentSong = song;
+
+                // 테마 컬러 적용
+                cardGlow.style.backgroundColor = song.color;
+                vinylLabel.style.backgroundColor = song.color;
+
+                // 라벨 및 곡 정보
+                resGenre.textContent = song.genre;
+                labelTitle.textContent = song.title;
+                labelArtist.textContent = song.artist;
+                resTitle.textContent = song.title;
+                resArtist.textContent = song.artist;
+                resLyrics.textContent = song.lyrics;
+
+                // 개인화 응원 문구
+                resRecipient.textContent = name + "님을 위한 2027 첫 곡 메시지";
+                const shortWish = wish.length > 34 ? wish.slice(0, 34) + "..." : wish;
+                resReason.textContent =
+                    "\"" + attachEulReul(shortWish) + "\" 바라는 " + name +
+                    "님의 간절함에 맞춰, " + song.mood + " 첫 곡을 골랐어요.";
+
+                // YouTube 검색 링크
+                const query = encodeURIComponent(song.artist + " " + song.title);
+                btnYoutube.href = "https://www.youtube.com/results?search_query=" + query;
+
+                // LP 재생 초기화
+                setLpPlayingState(true);
+            }
+
+            function showView(viewName) {
+                if (viewName === "result") {
+                    inputView.style.display = "none";
+                    resultView.style.display = "block";
+                } else {
+                    resultView.style.display = "none";
+                    inputView.style.display = "block";
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            /* ==========================================
+               7. 순수 HTML5 Canvas 고화질 카드 / 인스타 스토리(9:16) 생성기
+               - 외부 라이브러리 없이 100% 자체 렌더링
+            =========================================== */
+            function wrapCanvasText(ctx, text, maxWidth) {
+                const paragraphs = text.split("\n");
+                const lines = [];
+                paragraphs.forEach(function (para) {
+                    const chars = para.split("");
+                    let line = "";
+                    for (let i = 0; i < chars.length; i++) {
+                        const testLine = line + chars[i];
+                        if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+                            lines.push(line);
+                            line = chars[i];
+                        } else {
+                            line = testLine;
+                        }
+                    }
+                    if (line) lines.push(line);
+                });
+                return lines;
+            }
+
+            function drawRoundRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            }
+
+            function downloadLpImage(isStory) {
+                if (!currentSong) return;
+
+                const width = 1080;
+                const height = isStory ? 1920 : 1350;
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+
+                const fontStack = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+
+                // 1. 배경 그라데이션
+                const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+                bgGrad.addColorStop(0, "#0b1026");
+                bgGrad.addColorStop(0.55, "#15193b");
+                bgGrad.addColorStop(1, "#1e1b42");
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // 2. 상단 테마 오로라 글로우
+                const glowGrad = ctx.createRadialGradient(width / 2, isStory ? 440 : 320, 20, width / 2, isStory ? 440 : 320, 460);
+                glowGrad.addColorStop(0, currentSong.color + "55");
+                glowGrad.addColorStop(1, "rgba(11, 16, 38, 0)");
+                ctx.fillStyle = glowGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // 3. 배경 별빛 점묘
+                ctx.fillStyle = "rgba(255, 251, 235, 0.55)";
+                for (let i = 0; i < 45; i++) {
+                    const sx = ((i * 239) % (width - 80)) + 40;
+                    const sy = ((i * 419) % (height - 80)) + 40;
+                    const sr = (i % 3) + 1.5;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 4. 외곽 골드 프레임 카드
+                const pad = 64;
+                const cardW = width - pad * 2;
+                const cardH = height - pad * 2;
+                drawRoundRect(ctx, pad, pad, cardW, cardH, 48);
+                ctx.fillStyle = "rgba(15, 20, 44, 0.72)";
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = "rgba(246, 211, 101, 0.35)";
+                ctx.stroke();
+
+                // 5. 상단 헤더 배지
+                const topY = isStory ? 175 : 145;
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#f6d365";
+                ctx.font = "700 24px " + fontStack;
+                ctx.fillText("✨ 2027 NEW YEAR FIRST TRACK", width / 2, topY);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "800 44px " + fontStack;
+                ctx.fillText("2027년 1월 1일, 나의 첫 곡", width / 2, topY + 62);
+
+                // 6. 턴테이블 데크 & 바이닐 LP 그리기
+                const deckSize = isStory ? 440 : 340;
+                const deckX = (width - deckSize) / 2;
+                const deckY = isStory ? 310 : 255;
+
+                drawRoundRect(ctx, deckX, deckY, deckSize, deckSize, 42);
+                ctx.fillStyle = "rgba(8, 11, 24, 0.9)";
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+                ctx.stroke();
+
+                const cx = width / 2;
+                const cy = deckY + deckSize / 2;
+                const discR = deckSize * 0.41;
+
+                // LP 디스크 본체
+                ctx.beginPath();
+                ctx.arc(cx, cy, discR, 0, Math.PI * 2);
+                ctx.fillStyle = "#11131a";
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+                ctx.stroke();
+
+                // LP 음구(홈) 원형 라인
+                for (let r = discR * 0.46; r < discR * 0.94; r += 11) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+                    ctx.stroke();
+                }
+
+                // LP 중앙 테마 라벨
+                const labelR = discR * 0.42;
+                ctx.beginPath();
+                ctx.arc(cx, cy, labelR, 0, Math.PI * 2);
+                ctx.fillStyle = currentSong.color;
+                ctx.fill();
+
+                ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+                ctx.font = "800 18px " + fontStack;
+                ctx.fillText("2027 FIRST", cx, cy - 22);
+
+                // 스핀들 구멍
+                ctx.beginPath();
+                ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+                ctx.fillStyle = "#090d1e";
+                ctx.fill();
+
+                ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+                ctx.font = "700 16px " + fontStack;
+                ctx.fillText("33⅓ RPM", cx, cy + 34);
+
+                // 톤암(바늘) 일러스트
+                const pivotX = deckX + deckSize - 56;
+                const pivotY = deckY + 48;
+                ctx.beginPath();
+                ctx.arc(pivotX, pivotY, 20, 0, Math.PI * 2);
+                ctx.fillStyle = "#1e243b";
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = "#94a3b8";
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(pivotX, pivotY);
+                ctx.lineTo(pivotX - 14, pivotY + deckSize * 0.42);
+                ctx.lineTo(pivotX - 52, pivotY + deckSize * 0.58);
+                ctx.lineWidth = 6;
+                ctx.lineCap = "round";
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.stroke();
+
+                // 7. 장르 배지, 곡 제목, 가수
+                let cursorY = deckY + deckSize + (isStory ? 68 : 48);
+
+                ctx.fillStyle = "#fde68a";
+                ctx.font = "700 22px " + fontStack;
+                ctx.fillText("[ " + currentSong.genre + " ]", width / 2, cursorY);
+
+                cursorY += 56;
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "800 50px " + fontStack;
+                const titleLines = wrapCanvasText(ctx, currentSong.title, cardW - 100);
+                titleLines.forEach(function (line) {
+                    ctx.fillText(line, width / 2, cursorY);
+                    cursorY += 60;
+                });
+
+                ctx.fillStyle = "#f6d365";
+                ctx.font = "700 32px " + fontStack;
+                ctx.fillText(currentSong.artist, width / 2, cursorY + 4);
+
+                // 8. 응원 가사 박스
+                cursorY += (isStory ? 56 : 38);
+                ctx.font = "600 28px " + fontStack;
+                const lyricLines = wrapCanvasText(ctx, currentSong.lyrics, cardW - 140);
+                const lyricBoxH = lyricLines.length * 42 + 64;
+
+                drawRoundRect(ctx, pad + 44, cursorY, cardW - 88, lyricBoxH, 26);
+                ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+                ctx.stroke();
+
+                let lyricY = cursorY + 46;
+                ctx.fillStyle = "#f8fafc";
+                lyricLines.forEach(function (line) {
+                    ctx.fillText("“" + line + "”", width / 2, lyricY);
+                    lyricY += 42;
+                });
+
+                // 9. 개인화 응원 메시지 박스
+                cursorY += lyricBoxH + (isStory ? 34 : 24);
+                const msgHeader = "💌 " + currentName + "님을 위한 2027 첫 곡 메시지";
+                const msgBody = resReason.textContent;
+                ctx.font = "500 25px " + fontStack;
+                const msgLines = wrapCanvasText(ctx, msgBody, cardW - 148);
+                const msgBoxH = msgLines.length * 38 + 94;
+
+                drawRoundRect(ctx, pad + 44, cursorY, cardW - 88, msgBoxH, 26);
+                ctx.fillStyle = "rgba(246, 211, 101, 0.11)";
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = "rgba(246, 211, 101, 0.32)";
+                ctx.stroke();
+
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#f6d365";
+                ctx.font = "700 24px " + fontStack;
+                ctx.fillText(msgHeader, pad + 76, cursorY + 46);
+
+                ctx.fillStyle = "#e2e8f0";
+                ctx.font = "500 25px " + fontStack;
+                let msgY = cursorY + 88;
+                msgLines.forEach(function (line) {
+                    ctx.fillText(line, pad + 76, msgY);
+                    msgY += 38;
+                });
+
+                // 10. 하단 워터마크
+                const footerY = height - pad - 44;
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "600 22px " + fontStack;
+                ctx.fillText("2027년 1월 1일 첫 곡 추천  |  #2027첫곡 #새해플레이리스트", width / 2, footerY);
+
+                // PNG 다운로드 트리거
+                const dataUrl = canvas.toDataURL("image/png");
+                const link = document.createElement("a");
+                const safeName = currentName.replace(/[^a-zA-Z0-9가-힣]/g, "") || "2027";
+                link.download = isStory
+                    ? "2027_첫곡_인스타스토리_" + safeName + ".png"
+                    : "2027_첫곡_추천카드_" + safeName + ".png";
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast(isStory ? "📱 인스타 스토리(9:16) 이미지가 저장되었어요!" : "🖼️ 기본 추천 카드 이미지가 저장되었어요!");
+            }
+
+            /* ==========================================
+               8. 토스트 알림 & 클립보드 링크 복사
+            =========================================== */
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById("toast");
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 2600);
+            }
+
+            function copyPageLink() {
+                const url = window.location.href;
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(url).then(function () {
+                        showToast("🔗 추천 사이트 링크가 복사되었어요!");
+                    }).catch(function () {
+                        fallbackCopy(url);
+                    });
+                } else {
+                    fallbackCopy(url);
+                }
+            }
+
+            function fallbackCopy(text) {
+                const tempInput = document.createElement("input");
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("🔗 추천 사이트 링크가 복사되었어요!");
+                } catch (e) {
+                    showToast("링크 복사를 지원하지 않는 환경입니다.");
+                }
+                document.body.removeChild(tempInput);
+            }
+
+            /* ==========================================
+               9. 이벤트 리스너 바인딩
+            =========================================== */
+            // 사운드 토글
+            document.getElementById("sound-toggle-btn").addEventListener("click", function () {
+                soundEnabled = !soundEnabled;
+                document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+                document.getElementById("sound-text").textContent = soundEnabled ? "효과음 ON" : "효과음 OFF";
+                if (soundEnabled) {
+                    playSound("click");
+                }
+            });
+
+            // 빠른 희망 키워드 칩
+            document.getElementById("keyword-chips").addEventListener("click", function (e) {
+                const btn = e.target.closest(".chip-btn");
+                if (!btn) return;
+                playSound("click");
+
+                const wishTemplate = btn.getAttribute("data-wish");
+                userWishInput.value = wishTemplate;
+                formError.classList.remove("show");
+
+                document.querySelectorAll(".chip-btn").forEach(function (c) {
+                    c.classList.remove("active");
+                });
+                btn.classList.add("active");
+            });
+
+            // 입력 중 에러 숨김
+            userNameInput.addEventListener("input", function () {
+                formError.classList.remove("show");
+            });
+            userWishInput.addEventListener("input", function () {
+                formError.classList.remove("show");
+            });
+
+            // 폼 제출 -> 첫 곡 추천 및 결과 화면 전환
+            songForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = userNameInput.value.trim();
+                const wish = userWishInput.value.trim();
+
+                if (!name) {
+                    formErrorText.textContent = "이름이나 별명을 먼저 입력해 주세요.";
+                    formError.classList.add("show");
+                    userNameInput.focus();
+                    return;
+                }
+                if (!wish) {
+                    formErrorText.textContent = "2027년에 이루고 싶은 희망을 입력해 주세요.";
+                    formError.classList.add("show");
+                    userWishInput.focus();
+                    return;
+                }
+
+                formError.classList.remove("show");
+                playSound("chime");
+
+                const picked = pickSongForWish(wish, null);
+                renderResult(name, wish, picked);
+                showView("result");
+            });
+
+            // 턴테이블 클릭/터치 시 LP 재생/일시정지 토글
+            turntableDeck.addEventListener("click", function () {
+                playSound("needle");
+                setLpPlayingState(!isPlaying);
+            });
+
+            turntableDeck.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    playSound("needle");
+                    setLpPlayingState(!isPlaying);
+                }
+            });
+
+            // 다시 뽑기 버튼
+            document.getElementById("btn-reroll").addEventListener("click", function () {
+                playSound("chime");
+                const nextSong = pickSongForWish(currentWish, currentSong);
+                renderResult(currentName, currentWish, nextSong);
+                showToast("💿 새로운 2027 첫 곡을 뽑았어요!");
+            });
+
+            // 이미지 저장 버튼들
+            document.getElementById("btn-save-card").addEventListener("click", function () {
+                playSound("click");
+                downloadLpImage(false);
+            });
+
+            document.getElementById("btn-save-story").addEventListener("click", function () {
+                playSound("click");
+                downloadLpImage(true);
+            });
+
+            // 링크 복사 버튼
+            document.getElementById("btn-copy-link").addEventListener("click", function () {
+                playSound("click");
+                copyPageLink();
+            });
+
+            // 처음으로 돌아가기 (모든 입력 정보 및 메모리 즉시 초기화)
+            document.getElementById("btn-reset").addEventListener("click", function () {
+                playSound("click");
+                currentSong = null;
+                currentName = "";
+                currentWish = "";
+                userNameInput.value = "";
+                userWishInput.value = "";
+                formError.classList.remove("show");
+                document.querySelectorAll(".chip-btn").forEach(function (c) {
+                    c.classList.remove("active");
+                });
+                showView("input");
+            });
+
+            // 초기화 실행
+            initStarfield();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        })();
+    </script>
+</body>
+</html>
